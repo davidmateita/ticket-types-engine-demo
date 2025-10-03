@@ -12,4 +12,15 @@ class WorkflowRule
         public array $conditions,
         public string $action
     ) {}
+
+    public function allConditionsPassed(): bool
+    {
+        foreach ($this->conditions as $condition) {
+            if (! $condition->passes()) {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }

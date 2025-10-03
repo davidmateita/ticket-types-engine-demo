@@ -19,7 +19,7 @@ class TicketTypeServiceProvider extends ServiceProvider
 
     public function register()
     {
-
+        //
     }
 
     public function boot()
@@ -28,12 +28,14 @@ class TicketTypeServiceProvider extends ServiceProvider
             foreach ($this->ticketTypes as $ticketType) {
                 foreach ($ticketType::workflows() as $workflow) {
                     if ($workflow->triggerClass === CommandTrigger::class) {
-                        Schedule::call($workflow->action);
+                        Schedule::call($workflow->action)->when($workflow->allConditionsPassed());
                     }
 
                     if ($workflow->triggerClass === EventTrigger::class) {
                         Event::listen($workflow->triggerParams['event'], function () use ($workflow) {
-                            call_user_func($workflow->action);
+                            if ($workflow->allConditionsPassed()) {
+                                call_user_func($workflow->action);
+                            }
                         });
                     }
                 }
