@@ -1,0 +1,13 @@
+<?php
+
+namespace App\Custom\Triggers;
+
+use App\Custom\Contracts\WorkflowTrigger;
+
+class EventTrigger implements WorkflowTrigger
+{
+
+    public function __construct(...$params)
+    {
+    }
+}

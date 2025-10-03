@@ -1,0 +1,12 @@
+<?php
+
+namespace App\Custom\Conditions;
+
+class IsNewTicketCondition
+{
+
+    public function passes(): bool
+    {
+        return true;
+    }
+}

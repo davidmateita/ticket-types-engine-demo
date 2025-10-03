@@ -1,0 +1,12 @@
+<?php
+
+namespace App\Custom\Actions;
+
+class SendInactivityWarningEmail
+{
+
+    public function __invoke(): void
+    {
+        dd('SendInactivityWarningEmail')
+    }
+}

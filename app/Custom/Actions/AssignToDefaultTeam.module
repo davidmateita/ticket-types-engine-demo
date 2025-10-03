@@ -1,0 +1,12 @@
+<?php
+
+namespace App\Custom\Actions;
+
+class AssignToDefaultTeam
+{
+
+    public function __invoke(): void
+    {
+        dd('AssignToDefaultTeam')
+    }
+}
